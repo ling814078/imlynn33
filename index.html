@@ -131,13 +131,14 @@ textarea.fallback{width:100%;min-height:150px;font-size:13px;padding:10px;border
 .risk{border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:14px}
 .direction{font-weight:700;color:var(--sage-deep)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.more{border:1px solid var(--line);border-radius:6px}.more summary{cursor:pointer;padding:13px 16px;font-size:14px;color:var(--sage-deep);min-height:46px}.more-in{padding:4px 16px 16px;display:flex;flex-direction:column;gap:16px}.soft{font-size:13.5px;color:var(--muted)}.soft a{color:var(--sage-deep)}
 </style>
 </head><body>
 
 <main class="sheet">
   <header class="head">
     <div class="brand">琳琳｜一人工作者・BeYou 發起人<small>BeYou 豐盛實驗室</small></div>
-    <div class="serial" id="serial">TALENT DIAGNOSIS</div>
+    <div class="serial" id="serial">5 題・約 3 分鐘</div>
   </header>
 
   <div class="prog" id="prog" hidden>
@@ -151,7 +152,7 @@ textarea.fallback{width:100%;min-height:150px;font-size:13px;padding:10px;border
       <p class="eyebrow">一人工作卡點診斷</p>
       <h1>妳卡住的不是能力，<br>是哪一個環節？</h1>
     </div>
-    <p class="cover-lead">5 題情境題，找出妳的卡點類型、目前所在的階段，以及現在最該先處理的那一個卡點。</p>
+    <p class="cover-lead">5 題情境題，找出妳的卡點類型、目前所在的階段，以及現在最該先處理的那一個卡點。沒有對錯，也不評分。</p>
     <ul class="get">
       <li><span>1</span>妳的卡點類型，以及處在起步、轉譯或放大哪個階段</li>
       <li><span>2</span>頭號卡點，加上這 7 天可以做的一件小事</li>
@@ -180,11 +181,11 @@ textarea.fallback{width:100%;min-height:150px;font-size:13px;padding:10px;border
       <p class="eyebrow">最後一步</p>
       <h2>結果已經算好了</h2>
     </div>
-    <p class="muted">留下稱呼與 LINE 名稱，就能看到妳的診斷結果。每週前 10 位把結果回傳到 LINE 的人，琳琳會依結果給一則下一步建議。</p>
+    <p class="muted">留稱呼和 LINE 名稱就能看結果。每週前 10 位把結果回傳到 LINE 的人，琳琳會依結果給一則下一步建議。</p>
     <input id="uweb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="field"><label for="uname">妳的稱呼</label><input id="uname" type="text" autocomplete="nickname" placeholder="例如：小安"></div>
     <div class="field"><label for="uline">LINE 顯示名稱</label><input id="uline" type="text" placeholder="跟 LINE 上的名字一致"></div>
-    <div class="field"><label for="uemail">Email<em>選填</em></label><input id="uemail" type="email" autocomplete="email" inputmode="email" placeholder="想收到延伸整理或活動資訊可留下"><span class="err" id="emailErr" hidden>Email 格式不正確，請修正或留空。</span></div>
+    <details class="more"><summary>想多說一點？（選填，可以跳過）</summary><div class="more-in"><div class="field"><label for="uemail">Email<em>選填</em></label><input id="uemail" type="email" autocomplete="email" inputmode="email" placeholder="想收到延伸整理或活動資訊可留下"><span class="err" id="emailErr" hidden>Email 格式不正確，請修正或留空。</span></div>
     <div class="field"><label for="uchal">有沒有一件事，妳一直想做，卻還沒開始？卡在哪裡？<em>選填</em></label><textarea id="uchal" maxlength="300" placeholder="例如：想開第一個小方案，但一直不知道要怎麼做或不敢收費"></textarea></div>
     <div class="interview">
       <p class="muted" style="font-size:13px;margin:0">下面幾題可以跳過。我最近在聽大家聊「想做的事卡在哪」，妳願意多說一點，我回妳的建議也會更貼近妳。</p>
@@ -192,7 +193,7 @@ textarea.fallback{width:100%;min-height:150px;font-size:13px;padding:10px;border
       <div class="field"><label for="ugoal">如果有人陪妳往前走一小步，妳最希望事情變成什麼樣子？<em>選填</em></label><textarea id="ugoal" maxlength="300" placeholder="例如：至少把方案講清楚，收到第一位客人"></textarea></div>
       <label class="tick"><input type="checkbox" id="utalk">我願意找時間跟琳琳聊聊（不推銷）</label>
       <label class="tick"><input type="checkbox" id="uevent">之後有主題小聚，通知我一聲</label>
-    </div>
+    </div></div></details>
     <p class="muted" style="font-size:12px">填寫的稱呼、LINE 名稱與 Email，只用於回覆妳的診斷結果、不具名整理成訪談報告，以及琳琳後續的活動與內容通知；不提供給第三方，可隨時請我刪除。</p>
     <div class="nav">
       <button class="link" id="back2">‹ 上一題</button>
@@ -444,7 +445,7 @@ function result(){
   const serial='TD-'+A.map(v=>v+1).join('');
   $('serial').textContent='NO. '+serial+'・'+ds;
 
-  $('r-stage').textContent=st.k+'｜作答總分 '+sum+' / 15';
+  $('r-stage').textContent=st.k;
   $('r-title').textContent=ty.title;
   $('r-line').textContent='妳現在處在「'+ty.stage.replace(/。$/,'')+'」的階段。';
   $('r-desc').textContent=ty.desc;
@@ -489,9 +490,11 @@ function result(){
     talk:{t:'預約 60 分鐘一對一探索盤點',p:'適合想進一步處理「'+ty.cta+'」的妳：一起看妳的經驗，找出 2–3 個有證據的優勢線索，再定一個七天行動實驗，會後收到書面報告。',b:'了解一對一探索盤點',u:TALK_URL},
     check:{t:'先做免費的「優勢導航」',p:'把不同人生階段的經驗寫成卡片，找出一直重複出現的能力，再選一個 7 天探索任務。免費，資料只存在妳的手機。',b:'開始優勢導航',u:CHECK_URL}
   };
-  /* 依類型分流：主線／多線兩型導向盤點與一對一；其餘四型屬經營面，先回 LINE */
+  /* 依類型分流：主線／多線兩型導向盤點與一對一；方案未成形型先回 LINE、再附一對一；其餘三型先回 LINE，只留一行文字入口 */
   const explore=ty.key==='focus'||ty.key==='integration';
   const order=explore?['check','talk','line']:['line'];
+  const ready=ty.key==='product';
+  if(ready){order.push('talk');cards.talk.t='想有人陪妳把方案的起點找出來？';cards.talk.p='60 分鐘一對一，從妳做過的事和別人找妳幫的忙裡，找出 2–3 個有證據的能力，再定一個七天內能試的行動。會後有書面報告，首波 NT$888。'}
   if(explore)cards.line.t='也可以把結果傳到 LINE';
   const nx=$('r-next');nx.innerHTML='';
   order.forEach((k,i)=>{
@@ -502,6 +505,7 @@ function result(){
     if(c.copy)a.addEventListener('click',copySummary);
     nx.appendChild(el);
   });
+  if(!explore&&!ready){const q=document.createElement('p');q.className='soft';q.innerHTML='如果妳更想先弄清楚自己的優勢在哪，可以看<a target="_blank" rel="noopener">一對一探索盤點</a>。';q.querySelector('a').href=TALK_URL;nx.appendChild(q)}
   show('s-result');
 }
 function copySummary(){
@@ -510,6 +514,6 @@ function copySummary(){
   try{navigator.clipboard.writeText(summary).then(ok,fail)}catch(e){fail()}
 }
 $('submit').onclick=result;
-$('restart').onclick=()=>{A.fill(null);qi=0;sent=false;$('fallback').hidden=true;$('copied').textContent='';$('serial').textContent='TALENT DIAGNOSIS';show('s-cover')};
+$('restart').onclick=()=>{A.fill(null);qi=0;sent=false;$('fallback').hidden=true;$('copied').textContent='';$('serial').textContent='5 題・約 3 分鐘';show('s-cover')};
 </script>
 </body></html>
